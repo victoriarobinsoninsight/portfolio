@@ -170,12 +170,35 @@ pages.forEach(function(p){p.hidden=found?p.id!==id:p.id==='contact'});
 document.querySelector('.hero').style.display=found?'none':'';scrollTo(0,0)}
 addEventListener('hashchange',show);show()
 </script>
-<script>
 document.querySelectorAll('.grid').forEach(function(g){
 var img=g.querySelector('img'),pre=img.getAttribute('src').replace(/1\.jpg$/,''),title=img.alt.replace(/ 1$/,'');
 g.textContent='';
 for(var n=1;n<=30;n++){var box=document.createElement('span'),i=new Image();box.className='ph';i.src=pre+n+'.jpg';i.alt=title+' '+n;i.onerror=function(){this.parentNode.remove()};box.appendChild(i);g.appendChild(box)}
 });
+</script><script>
+(() => {
+  const names = [
+    "Daily.1", "Daily.2", "Daily.3", "Daily.4",
+    "Daily.5", "Daily.6", "Daily.7"
+  ];
+  const exts = ["", ".jpg", ".jpeg", ".png", ".webp"];
+  const containers = Array.from(document.querySelectorAll(".ph"));
+
+  const targets = containers.length
+    ? containers.map((el) => el.querySelector("img") || el.appendChild(document.createElement("img")))
+    : Array.from(document.querySelectorAll("img"));
+
+  targets.forEach((img, i) => {
+    const base = names[i % names.length];
+    let idx = 0;
+    const next = () => {
+      if (idx >= exts.length) return;
+      img.src = `images/${base}${exts[idx++]}`;
+    };
+    img.addEventListener("error", next);
+    next();
+  });
+})();
 </script>
 </body>
 </html>
