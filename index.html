@@ -108,6 +108,8 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
 }
 @keyframes fade{0%{opacity:0}40%,65%{opacity:1}100%{opacity:0}}
 @keyframes away{to{opacity:0;visibility:hidden}}
+.grid .ph,section .grid .ph{flex:0 0 auto;width:auto;aspect-ratio:auto}
+.grid .ph img{width:auto;height:min(60vh,480px);max-width:80vw;object-fit:contain}
 </style>
 </head>
 <body>
@@ -132,32 +134,15 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
   </section>
   <section id="documentary">
     <h2>Documentary</h2>
-    <div class="grid">
-      <span class="ph"><img src="Photographs/Documentary/Daily1.jpg" alt="Daily1" title="Daily1"></span>
-      <span class="ph"><img src="Photographs/Documentary/Daily2.jpg" alt="Daily2" title="Daily2"></span>
-      <span class="ph"><img src="Photographs/Documentary/Daily3.jpg" alt="Daily3" title="Daily3"></span>
-      <span class="ph"><img src="Photographs/Documentary/Daily4.jpg" alt="Daily4" title="Daily4"></span>
-      <span class="ph"><img src="Photographs/Documentary/Daily6.jpg" alt="Daily6" title="Daily6"></span>
-      <span class="ph"><img src="Photographs/Documentary/Daily7.jpg" alt="Daily7" title="Daily7"></span>
-    </div>
+    <div class="grid" data-prefix="Photographs/Documentary/Daily" data-title="Documentary"></div>
   </section>
   <section id="experimental">
     <h2>Experimental</h2>
-    <div class="grid" data-auto-gallery>
-      <span class="ph"><img src="experimental1.jpg" alt="Experimental photo 1"></span>
-      <span class="ph"><img src="experimental2.jpg" alt="Experimental photo 2"></span>
-      <span class="ph"><img src="experimental3.jpg" alt="Experimental photo 3"></span>
-      <span class="ph"><img src="experimental4.jpg" alt="Experimental photo 4"></span>
-    </div>
+    <div class="grid" data-prefix="experimental" data-title="Experimental"></div>
   </section>
   <section id="portraits">
     <h2>Portraits</h2>
-    <div class="grid" data-auto-gallery>
-      <span class="ph"><img src="portrait1.jpg" alt="Portraits photo 1"></span>
-      <span class="ph"><img src="portrait2.jpg" alt="Portraits photo 2"></span>
-      <span class="ph"><img src="portrait3.jpg" alt="Portraits photo 3"></span>
-      <span class="ph"><img src="portrait4.jpg" alt="Portraits photo 4"></span>
-    </div>
+    <div class="grid" data-prefix="portrait" data-title="Portraits"></div>
   </section>
   <section id="contact">
     <h2>Contact</h2>
@@ -173,10 +158,17 @@ document.querySelector('.hero').style.display=found?'none':'';scrollTo(0,0)}
 addEventListener('hashchange',show);show()
 </script>
 <script>
-document.querySelectorAll('.grid[data-auto-gallery]').forEach(function(g){
-var img=g.querySelector('img'),pre=img.getAttribute('src').replace(/1\.jpg$/,''),title=img.alt.replace(/ 1$/,'');
-g.textContent='';
-for(var n=1;n<=30;n++){var box=document.createElement('span'),i=new Image();box.className='ph';i.src=pre+n+'.jpg';i.alt=title+' '+n;i.onerror=function(){this.parentNode.remove()};box.appendChild(i);g.appendChild(box)}
+// Loads photos 1 to 30 for each gallery. Missing numbers are skipped.
+document.querySelectorAll('.grid[data-prefix]').forEach(function(g){
+  var pre=g.dataset.prefix,cut=pre.lastIndexOf('/')+1,dir=pre.slice(0,cut),name=pre.slice(cut);
+  var lower=name.toLowerCase(),upper=lower.charAt(0).toUpperCase()+lower.slice(1),tries=[];
+  [lower,upper].forEach(function(b){['.jpg','.JPG','.jpeg','.JPEG','.png','.PNG'].forEach(function(x){tries.push([b,x])})});
+  for(var n=1;n<=30;n++)(function(n){
+    var box=document.createElement('span'),img=new Image(),t=0;
+    box.className='ph';img.alt=g.dataset.title+' photo '+n;
+    function next(){if(t===tries.length){box.remove();return}img.src=dir+tries[t][0]+n+tries[t][1];t++}
+    img.onerror=next;box.appendChild(img);g.appendChild(box);next();
+  })(n);
 });
 </script>
 </body>
