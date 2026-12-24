@@ -121,22 +121,23 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
     <span class="ph wide"><img src="Fire.jpg" alt=""></span>
     <h1 aria-label="Victoria Robinson"><span><b>Victo</b><b>ria</b></span><span>Robin</span><span>son</span></h1>
     <a class="enter" href="#documentary">view<br>gallery</a>
-    <p class="role">Photojournalist, West Michigan</p>
+    <p class="role">Photographer and Filmmaker, West Michigan</p>
   </header>
   <section id="articles">
     <h2>Articles</h2>
     <!-- Copy one line per article and paste its link over # -->
-    <a class="story" href="#">Article title one</a>
-    <a class="story" href="#">Article title two</a>
-    <a class="story" href="#">Article title three</a>
+    <a class="story" href="#">Off The Record</a>
+    <a class="story" href="#">Bones About Town</a>
+    <a class="story" href="#">The Fluid Shop</a>
   </section>
   <section id="documentary">
     <h2>Documentary</h2>
     <div class="grid">
-      <span class="ph"><img src="daily1.jpg" alt="Daily photo 1"></span>
-      <span class="ph"><img src="documentary2.jpg" alt="Documentary photo 2"></span>
-      <span class="ph"><img src="documentary3.jpg" alt="Documentary photo 3"></span>
-      <span class="ph"><img src="documentary4.jpg" alt="Documentary photo 4"></span>
+      <span class="ph"><img src="Daily1.jpg" alt="Daily photo 1"></span>
+      <span class="ph"><img src="Daily2.jpg" alt="Documentary photo 2"></span>
+      <span class="ph"><img src="Daily3.jpg" alt="Documentary photo 3"></span>
+      <span class="ph"><img src="Daily4.jpg" alt="Documentary photo 4"></span>
+      <span class="ph"><img src="Daily5.jpg" alt="Documentary photo 5"></span>
     </div>
   </section>
   <section id="experimental">
@@ -175,30 +176,6 @@ var img=g.querySelector('img'),pre=img.getAttribute('src').replace(/1\.jpg$/,'')
 g.textContent='';
 for(var n=1;n<=30;n++){var box=document.createElement('span'),i=new Image();box.className='ph';i.src=pre+n+'.jpg';i.alt=title+' '+n;i.onerror=function(){this.parentNode.remove()};box.appendChild(i);g.appendChild(box)}
 });
-</script><script>
-(() => {
-  const names = [
-    "Daily.1", "Daily.2", "Daily.3", "Daily.4",
-    "Daily.5", "Daily.6", "Daily.7"
-  ];
-  const exts = ["", ".jpg", ".jpeg", ".png", ".webp"];
-  const containers = Array.from(document.querySelectorAll(".ph"));
-
-  const targets = containers.length
-    ? containers.map((el) => el.querySelector("img") || el.appendChild(document.createElement("img")))
-    : Array.from(document.querySelectorAll("img"));
-
-  targets.forEach((img, i) => {
-    const base = names[i % names.length];
-    let idx = 0;
-    const next = () => {
-      if (idx >= exts.length) return;
-      img.src = `images/${base}${exts[idx++]}`;
-    };
-    img.addEventListener("error", next);
-    next();
-  });
-})();
 </script>
 </body>
 </html>
