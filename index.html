@@ -88,7 +88,7 @@ h1,h2{font-weight:700}
 aside nav a{font-size:1.15rem;text-transform:uppercase;padding:.3rem 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .grid .ph,section .grid .ph{width:100%;max-width:none;height:auto;aspect-ratio:auto}
-.grid .ph img,.grid .ph:hover img{width:100%;height:auto;object-fit:contain;filter:none;mix-blend-mode:normal}
+.grid .ph img,.grid .ph:hover img{width:100%;height:auto!important;object-fit:contain;filter:none;mix-blend-mode:normal}
 section{min-height:100vh}
 #articles h2,#contact h2{margin-bottom:1.5rem}
 .story{display:block;padding:1.2rem 0;border-top:3px solid #000;font-size:clamp(1.4rem,3vw,2.2rem)}
@@ -118,7 +118,7 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
 </aside>
 <main>
   <header class="hero">
-    <span class="ph wide"><img src="Fire.jpg" alt=""></span>
+    <span class="ph wide"><img src="Photographs/Title/Fire.jpg" alt=""></span>
     <h1 aria-label="Victoria Robinson"><span><b>Victo</b><b>ria</b></span><span>Robin</span><span>son</span></h1>
     <a class="enter" href="#documentary">view<br>gallery</a>
     <p class="role">Photojournalist, West Michigan</p>
@@ -144,7 +144,7 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
   </section>
   <section id="experimental">
     <h2>Experimental</h2>
-    <div class="grid" data-auto-gallery>
+    <div class="grid">
       <span class="ph"><img src="experimental1.jpg" alt="Experimental photo 1"></span>
       <span class="ph"><img src="experimental2.jpg" alt="Experimental photo 2"></span>
       <span class="ph"><img src="experimental3.jpg" alt="Experimental photo 3"></span>
@@ -153,7 +153,7 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
   </section>
   <section id="portraits">
     <h2>Portraits</h2>
-    <div class="grid" data-auto-gallery>
+    <div class="grid">
       <span class="ph"><img src="portrait1.jpg" alt="Portraits photo 1"></span>
       <span class="ph"><img src="portrait2.jpg" alt="Portraits photo 2"></span>
       <span class="ph"><img src="portrait3.jpg" alt="Portraits photo 3"></span>
@@ -174,7 +174,7 @@ document.querySelector('.hero').style.display=found?'none':'';scrollTo(0,0)}
 addEventListener('hashchange',show);show()
 </script>
 <script>
-document.querySelectorAll('.grid[data-auto-gallery]').forEach(function(g){
+document.querySelectorAll('.grid').forEach(function(g){
 var img=g.querySelector('img'),pre=img.getAttribute('src').replace(/1\.jpg$/,''),title=img.alt.replace(/ 1$/,'');
 g.textContent='';
 for(var n=1;n<=30;n++){var box=document.createElement('span'),i=new Image();box.className='ph';i.src=pre+n+'.jpg';i.alt=title+' '+n;i.onerror=function(){this.parentNode.remove()};box.appendChild(i);g.appendChild(box)}
