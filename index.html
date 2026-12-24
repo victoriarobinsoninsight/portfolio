@@ -121,28 +121,30 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
     <span class="ph wide"><img src="Fire.jpg" alt=""></span>
     <h1 aria-label="Victoria Robinson"><span><b>Victo</b><b>ria</b></span><span>Robin</span><span>son</span></h1>
     <a class="enter" href="#documentary">view<br>gallery</a>
-    <p class="role">Photographer and Filmmaker, West Michigan</p>
+    <p class="role">Photojournalist, West Michigan</p>
   </header>
   <section id="articles">
     <h2>Articles</h2>
     <!-- Copy one line per article and paste its link over # -->
-    <a class="story" href="#">Off The Record</a>
-    <a class="story" href="#">Bones About Town</a>
-    <a class="story" href="#">The Fluid Shop</a>
+    <a class="story" href="#">Article title one</a>
+    <a class="story" href="#">Article title two</a>
+    <a class="story" href="#">Article title three</a>
   </section>
   <section id="documentary">
     <h2>Documentary</h2>
     <div class="grid">
-      <span class="ph"><img src="Daily1.jpg" alt="Daily photo 1"></span>
-      <span class="ph"><img src="Daily2.jpg" alt="Documentary photo 2"></span>
-      <span class="ph"><img src="Daily3.jpg" alt="Documentary photo 3"></span>
-      <span class="ph"><img src="Daily4.jpg" alt="Documentary photo 4"></span>
-      <span class="ph"><img src="Daily5.jpg" alt="Documentary photo 5"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily1.jpg" alt="Daily1" title="Daily1"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily2.jpg" alt="Daily2" title="Daily2"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily3.jpg" alt="Daily3" title="Daily3"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily4.jpg" alt="Daily4" title="Daily4"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily5.jpg" alt="Daily5" title="Daily5"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily6.jpg" alt="Daily6" title="Daily6"></span>
+      <span class="ph"><img src="Photographs/Documentary/Daily7.jpg" alt="Daily7" title="Daily7"></span>
     </div>
   </section>
   <section id="experimental">
     <h2>Experimental</h2>
-    <div class="grid">
+    <div class="grid" data-auto-gallery>
       <span class="ph"><img src="experimental1.jpg" alt="Experimental photo 1"></span>
       <span class="ph"><img src="experimental2.jpg" alt="Experimental photo 2"></span>
       <span class="ph"><img src="experimental3.jpg" alt="Experimental photo 3"></span>
@@ -151,7 +153,7 @@ section .grid .ph{flex:0 0 min(78%,420px);scroll-snap-align:start}
   </section>
   <section id="portraits">
     <h2>Portraits</h2>
-    <div class="grid">
+    <div class="grid" data-auto-gallery>
       <span class="ph"><img src="portrait1.jpg" alt="Portraits photo 1"></span>
       <span class="ph"><img src="portrait2.jpg" alt="Portraits photo 2"></span>
       <span class="ph"><img src="portrait3.jpg" alt="Portraits photo 3"></span>
@@ -171,7 +173,8 @@ pages.forEach(function(p){p.hidden=found?p.id!==id:p.id==='contact'});
 document.querySelector('.hero').style.display=found?'none':'';scrollTo(0,0)}
 addEventListener('hashchange',show);show()
 </script>
-document.querySelectorAll('.grid').forEach(function(g){
+<script>
+document.querySelectorAll('.grid[data-auto-gallery]').forEach(function(g){
 var img=g.querySelector('img'),pre=img.getAttribute('src').replace(/1\.jpg$/,''),title=img.alt.replace(/ 1$/,'');
 g.textContent='';
 for(var n=1;n<=30;n++){var box=document.createElement('span'),i=new Image();box.className='ph';i.src=pre+n+'.jpg';i.alt=title+' '+n;i.onerror=function(){this.parentNode.remove()};box.appendChild(i);g.appendChild(box)}
