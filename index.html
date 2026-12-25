@@ -163,11 +163,11 @@ document.querySelectorAll('.grid[data-folder]').forEach(function(g){
     img.src=path;img.alt=g.dataset.title+' photo '+(n+1);
     box.appendChild(img);g.appendChild(box)})}
   var saved=null;try{saved=JSON.parse(sessionStorage.getItem(key))}catch(e){}
-  if(saved){draw(saved);return}
-  fetch('https://api.github.com/repos/victoriarobinsoninsight/victoriarobinsoninsight/contents/'+folder)
+  if(saved && saved.length){draw(saved);return}
+  fetch('https://api.github.com/repos/victoriarobinsoninsight/portfolio/contents/'+encodeURIComponent(folder))
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(list){
-      var files=list.filter(function(f){return f.type==='file' && f.download_url && /\.(jpe?g|png|gif|webp)$/i.test(f.name)}).map(function(f){return f.download_url})
+      var files=list.filter(function(f){return f.type==='file' && f.download_url && /\.(jpe?g|png|gif|webp|avif)$/i.test(f.name)}).map(function(f){return f.download_url})
         .sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})});
       try{sessionStorage.setItem(key,JSON.stringify(files))}catch(e){}
       draw(files)})
